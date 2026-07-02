@@ -10,6 +10,13 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+pnpm-debug.log*
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
 
 # IDEs and editors
 .idea/
