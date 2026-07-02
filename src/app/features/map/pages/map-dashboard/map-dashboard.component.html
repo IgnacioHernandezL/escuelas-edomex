@@ -1,0 +1,162 @@
+<main class="dashboard-shell">
+  <section class="top-copy">
+    <p class="eyebrow">Estado de Mexico</p>
+    <h1>Mapa escolar con municipios y pines editables</h1>
+    <p class="lead">
+      El mapa carga por default en Estado de Mexico, muestra los 125 municipios por color y permite registrar escuelas
+      con coordenadas pegadas desde Google Maps o capturadas al hacer click sobre el mapa.
+    </p>
+  </section>
+
+  <section class="content-grid">
+    <aside class="panel">
+      <h2>Agregar pin de escuela</h2>
+
+      <form [formGroup]="addSchoolForm" (ngSubmit)="addSchoolPin()" class="pin-form">
+        <label>
+          Nombre de la escuela
+          <input type="text" formControlName="name" placeholder="Ej. Primaria Heroes de la Lectura" />
+        </label>
+
+        <label>
+          Municipio
+          <select formControlName="municipalityId">
+            @for (municipality of municipalities; track municipality.municipalityId) {
+              <option [value]="municipality.municipalityId">{{ municipality.municipalityName }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Link de Google Maps o coordenadas
+          <input
+            type="text"
+            formControlName="googleMapsInput"
+            placeholder="https://maps.google.com/... o 19.4326,-99.1332"
+          />
+        </label>
+
+        <button type="button" class="btn ghost" (click)="parseCoordinatesFromGoogleInput()">Tomar coordenadas</button>
+
+        <div class="coords-grid">
+          <label>
+            Latitud
+            <input type="number" step="0.000001" formControlName="lat" />
+          </label>
+
+          <label>
+            Longitud
+            <input type="number" step="0.000001" formControlName="lng" />
+          </label>
+        </div>
+
+        <div class="metrics-grid">
+          <label>
+            Lectores
+            <input type="number" formControlName="readers" />
+          </label>
+
+          <label>
+            Libros leidos
+            <input type="number" formControlName="booksRead" />
+          </label>
+
+          <label>
+            Horas de lectura
+            <input type="number" formControlName="monthlyReadingHours" />
+          </label>
+        </div>
+
+        <button type="submit" class="btn solid">
+          {{ selectedSchoolId ? 'Actualizar pin' : 'Guardar pin' }}
+        </button>
+
+        @if (selectedSchoolId) {
+          <button type="button" class="btn ghost" (click)="cancelEditSchool()">Cancelar edicion</button>
+        }
+      </form>
+
+      <hr />
+
+      <h2>Municipios</h2>
+      <p class="helper">Selecciona uno para abrir su pagina de detalle.</p>
+
+      <section class="boundary-admin">
+        <h3>Configurar limites municipales</h3>
+        <p class="helper">
+          Puedes cargar un archivo GeoJSON personalizado para corregir o ajustar delimitaciones sin tocar el código.
+        </p>
+        <p class="helper"><strong>Fuente activa:</strong> {{ usingMunicipalityOverride ? 'Personalizada (local)' : 'Base del proyecto' }}</p>
+
+        <label class="file-upload">
+          <span>Cargar GeoJSON</span>
+          <input type="file" accept=".geojson,application/geo+json,application/json" (change)="onMunicipalityGeoJsonSelected($event)" />
+        </label>
+
+        <button
+          type="button"
+          class="btn ghost"
+          [disabled]="!usingMunicipalityOverride"
+          (click)="clearMunicipalityGeoJsonOverride()"
+        >
+          Usar limites por defecto
+        </button>
+      </section>
+
+      <div class="demo-actions">
+        <button type="button" class="btn ghost" (click)="restoreDemoData()">Restaurar datos de prueba</button>
+      </div>
+
+      <ul class="municipality-list">
+        @for (municipality of municipalities; track municipality.municipalityId) {
+          <li>
+            <button type="button" class="municipality-focus" (click)="focusMunicipality(municipality.municipalityId)">
+              Ver en mapa
+            </button>
+            <a [routerLink]="['/municipios', municipality.municipalityId]">{{ municipality.municipalityName }}</a>
+          </li>
+        }
+      </ul>
+    </aside>
+
+    <section class="map-wrap">
+      @if (geoJsonLoadFailed) {
+        <p class="load-error">
+          No se pudo cargar el GeoJSON de municipios. Verifica que exista
+          <strong>assets/data/edomex-municipios.geojson</strong>.
+        </p>
+      }
+
+      <div class="inline-stats">
+        <app-stats-card label="Municipios" [value]="municipalities.length.toString()" tone="mint" />
+        <app-stats-card label="Escuelas registradas" [value]="schools.length.toString()" tone="blue" />
+      </div>
+      <div #mapContainer class="map-host" aria-label="Mapa del Estado de Mexico"></div>
+
+      <section class="schools-admin">
+        <h2>Escuelas de prueba registradas</h2>
+
+        @if (schools.length === 0) {
+          <p class="helper">No hay escuelas. Usa "Restaurar datos de prueba" o agrega una nueva.</p>
+        } @else {
+          <ul>
+            @for (school of schools; track school.id) {
+              <li>
+                <div>
+                  <p class="school-name">{{ school.name }}</p>
+                  <p class="school-meta">{{ school.municipalityName }} · {{ school.lat }}, {{ school.lng }}</p>
+                </div>
+
+                <div class="school-actions">
+                  <button type="button" class="btn ghost" (click)="startEditSchool(school)">Editar</button>
+                  <button type="button" class="btn delete" (click)="deleteSchoolPin(school.id)">Borrar</button>
+                  <a class="detail-link" [routerLink]="['/escuelas', school.id]">Ficha</a>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </section>
+  </section>
+</main>

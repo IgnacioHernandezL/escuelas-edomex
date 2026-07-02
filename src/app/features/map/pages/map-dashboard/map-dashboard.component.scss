@@ -1,0 +1,328 @@
+:host {
+  display: block;
+}
+
+.dashboard-shell {
+  min-height: 100dvh;
+  padding: clamp(1rem, 2vw, 2rem);
+  background:
+    radial-gradient(circle at 10% -15%, #fff0dc 0%, transparent 50%),
+    radial-gradient(circle at 85% 5%, #d8f1ea 0%, transparent 40%),
+    #f6fbfa;
+}
+
+.top-copy {
+  max-width: 980px;
+  margin-inline: auto;
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #b04c1c;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+h1 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: #173b40;
+}
+
+.lead {
+  margin: 0.7rem 0 0;
+  max-width: 70ch;
+  color: #345c60;
+}
+
+.content-grid {
+  max-width: 1500px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(310px, 390px) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.panel,
+.map-wrap {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid #d8e8e4;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(8, 65, 59, 0.1);
+}
+
+.panel {
+  padding: 1rem;
+  max-height: calc(100dvh - 180px);
+  overflow: auto;
+}
+
+h2 {
+  margin: 0;
+  color: #1d5052;
+  font-size: 1.05rem;
+}
+
+.pin-form {
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+  color: #244e52;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  border: 1px solid #bfd7d3;
+  background: #fdfefe;
+  border-radius: 10px;
+  min-height: 2.45rem;
+  padding: 0.5rem 0.65rem;
+  color: #173e41;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #7dc8b8;
+  outline-offset: 1px;
+}
+
+.coords-grid,
+.metrics-grid,
+.inline-stats {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.coords-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.metrics-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  min-height: 2.45rem;
+  padding: 0 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn.solid {
+  background: linear-gradient(90deg, #1b7f76, #0f6ca4);
+  color: #fff;
+}
+
+.btn.ghost {
+  background: #eaf6f3;
+  color: #185f61;
+}
+
+.btn.delete {
+  background: #ffe4e1;
+  color: #9c2f2a;
+}
+
+.helper {
+  margin: 0.45rem 0 0;
+  color: #476c6d;
+  font-size: 0.85rem;
+}
+
+.municipality-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.boundary-admin {
+  margin-top: 0.85rem;
+  border: 1px solid #d4e6e2;
+  background: #f8fcfb;
+  border-radius: 12px;
+  padding: 0.65rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.boundary-admin h3 {
+  margin: 0;
+  color: #1b4f52;
+  font-size: 0.95rem;
+}
+
+.file-upload {
+  border: 1px dashed #8cb8b0;
+  border-radius: 10px;
+  padding: 0.55rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.file-upload span {
+  color: #155d5e;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.file-upload input {
+  margin-top: 0.45rem;
+  width: 100%;
+}
+
+.demo-actions {
+  margin: 0.75rem 0;
+}
+
+.municipality-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.municipality-list a {
+  color: #0d4f8d;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.municipality-focus {
+  border: 1px solid #bcd6d1;
+  background: #fff;
+  color: #264f4f;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  cursor: pointer;
+}
+
+.map-wrap {
+  padding: 0.75rem;
+  display: grid;
+  grid-template-rows: auto minmax(420px, calc(100dvh - 330px)) auto;
+  gap: 0.75rem;
+}
+
+.inline-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.map-host {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #c8dfd9;
+}
+
+.load-error {
+  margin: 0;
+  border: 1px solid #ffd2b5;
+  background: #fff4ec;
+  color: #8a4a25;
+  border-radius: 12px;
+  padding: 0.6rem 0.75rem;
+}
+
+.schools-admin {
+  border: 1px solid #d9e9e4;
+  border-radius: 14px;
+  padding: 0.75rem;
+  background: #fbfefd;
+}
+
+.schools-admin ul {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.schools-admin li {
+  border: 1px solid #d8e8e4;
+  border-radius: 11px;
+  background: #fff;
+  padding: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.school-name {
+  margin: 0;
+  color: #184144;
+  font-weight: 700;
+}
+
+.school-meta {
+  margin: 0.2rem 0 0;
+  color: #4d6f70;
+  font-size: 0.84rem;
+}
+
+.school-actions {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.detail-link {
+  text-decoration: none;
+  color: #0d4f8d;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    max-height: none;
+  }
+
+  .map-wrap {
+    grid-template-rows: auto minmax(420px, 62dvh) auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coords-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .municipality-list li {
+    grid-template-columns: 1fr;
+  }
+
+  .schools-admin li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .school-actions {
+    flex-wrap: wrap;
+  }
+}

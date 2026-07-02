@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'leaflet/dist/leaflet.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
+
+:root {
+  --surface: #f8fbfa;
+  --text-primary: #163f45;
+  --text-secondary: #3e6366;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  background: var(--surface);
+  color: var(--text-primary);
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.municipality-tooltip {
+  border-radius: 10px;
+  border: 1px solid #d3e4df;
+  box-shadow: 0 8px 20px rgba(12, 85, 81, 0.16);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  color: #1f4c50;
+}

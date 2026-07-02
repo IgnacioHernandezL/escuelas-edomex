@@ -1,0 +1,36 @@
+<main class="page-shell">
+  <header class="page-header">
+    <a routerLink="/" class="back-link">Volver al mapa</a>
+    <h1>{{ municipality?.municipalityName ?? 'Municipio no encontrado' }}</h1>
+    <p>
+      Vista del municipio con escuelas participantes y metricas agregadas del programa de lectura.
+    </p>
+  </header>
+
+  <section class="stats-grid">
+    <app-stats-card label="Escuelas participantes" [value]="summary.schoolsCount.toString()" tone="mint" />
+    <app-stats-card label="Lectores" [value]="summary.totalReaders.toString()" tone="blue" />
+    <app-stats-card label="Libros leidos" [value]="summary.totalBooksRead.toString()" tone="orange" />
+    <app-stats-card label="Horas de lectura" [value]="summary.totalReadingHours.toString()" tone="teal" />
+  </section>
+
+  <section class="schools-block">
+    <h2>Escuelas participantes</h2>
+
+    @if (schools.length === 0) {
+      <p class="empty">No hay escuelas registradas todavia en este municipio.</p>
+    } @else {
+      <ul>
+        @for (school of schools; track school.id) {
+          <li>
+            <div>
+              <h3>{{ school.name }}</h3>
+              <p>Coordenadas: {{ school.lat }}, {{ school.lng }}</p>
+            </div>
+            <a [routerLink]="['/escuelas', school.id]">Ver ficha</a>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</main>

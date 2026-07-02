@@ -1,0 +1,88 @@
+.school-shell {
+  min-height: 100dvh;
+  padding: clamp(1rem, 2vw, 2rem);
+  background:
+    radial-gradient(circle at 10% -20%, #ffe7cf, transparent 45%),
+    radial-gradient(circle at 90% 5%, #d7eaf8, transparent 38%),
+    #f8fbff;
+}
+
+.school-header,
+.stats-grid,
+.template-block {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.back-link {
+  color: #0f568f;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0.65rem 0 0;
+  color: #173d45;
+  font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+}
+
+p {
+  margin: 0.45rem 0 0;
+  color: #3a5f62;
+}
+
+p a {
+  color: #115893;
+}
+
+.stats-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.template-block {
+  margin-top: 1rem;
+  background: #fff;
+  border: 1px solid #d6e7f1;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(6, 57, 97, 0.08);
+  padding: 1rem;
+}
+
+h2 {
+  margin: 0;
+  color: #194851;
+}
+
+.template-grid {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+article {
+  border: 1px solid #deecf4;
+  border-radius: 12px;
+  padding: 0.7rem;
+  background: #fcfeff;
+}
+
+h3 {
+  margin: 0;
+  color: #20545a;
+}
+
+article p {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .stats-grid,
+  .template-grid {
+    grid-template-columns: 1fr;
+  }
+}

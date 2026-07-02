@@ -1,0 +1,47 @@
+<main class="school-shell">
+  <header class="school-header">
+    <a routerLink="/" class="back-link">Volver al mapa</a>
+
+    @if (school) {
+      <h1>{{ school.name }}</h1>
+      <p>Municipio: <a [routerLink]="['/municipios', school.municipalityId]">{{ school.municipalityName }}</a></p>
+      <p>Coordenadas: {{ school.lat }}, {{ school.lng }}</p>
+    } @else {
+      <h1>Escuela no encontrada</h1>
+      <p>El pin solicitado no existe o fue eliminado.</p>
+    }
+  </header>
+
+  @if (school) {
+    <section class="stats-grid">
+      <app-stats-card label="Lectores" [value]="school.metrics.readers.toString()" tone="blue" />
+      <app-stats-card label="Libros leidos" [value]="school.metrics.booksRead.toString()" tone="orange" />
+      <app-stats-card label="Horas de lectura" [value]="school.metrics.monthlyReadingHours.toString()" tone="mint" />
+    </section>
+
+    <section class="template-block">
+      <h2>Plantilla de pagina de escuela</h2>
+      <p>
+        Esta seccion funciona como plantilla comun para todas las escuelas. Aqui puedes agregar KPIs extra,
+        periodos de avance, metas por grado, reportes mensuales y vinculos a evidencias.
+      </p>
+
+      <div class="template-grid">
+        <article>
+          <h3>Datos institucionales</h3>
+          <p>Clave escolar, turno, nivel, director(a), zona escolar y contacto.</p>
+        </article>
+
+        <article>
+          <h3>Lectura y participacion</h3>
+          <p>Lectores activos, libros finalizados, horas de lectura y sesiones por mes.</p>
+        </article>
+
+        <article>
+          <h3>Rendimiento y seguimiento</h3>
+          <p>Comparativo mensual, metas alcanzadas, participacion por grupo y alertas.</p>
+        </article>
+      </div>
+    </section>
+  }
+</main>
